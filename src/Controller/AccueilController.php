@@ -1,43 +1,15 @@
-<?php
-
-namespace App\Controller;
-
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
-
-final class AccueilController extends AbstractController
+#[Route('/articles', name: 'app_articles')]
+public function index(): Response
 {
-    #[Route('/accueil', name: 'app_accueil')]
-    public function index(): Response
-    {
-        return $this->render('accueil/index.html.twig', [
-            'controller_name' => 'AccueilController',
-        ]);
-    }
+    $articles = [
+        ['titre' => 'Introduction à Symfony',    'auteur' => 'Alice',  'publie' => true],
+        ['titre' => 'Les bases de Twig',          'auteur' => 'Bob',    'publie' => true],
+        ['titre' => 'Doctrine ORM en pratique',   'auteur' => 'Claire', 'publie' => false],
+        ['titre' => 'Sécurité avec Symfony',      'auteur' => 'David',  'publie' => true],
+        ['titre' => 'API Platform (brouillon)',   'auteur' => 'Eve',    'publie' => false],
+    ];
 
-    #[Route('/test', name: 'app_test')]
-    public function test(): Response
-    {
-        return $this->render('accueil/test.html.twig', [
-            'controller_name' => 'accueilController',
-        ]);
-    }
-
-
-
-    #[Route('/bonjour/{prenom}', name: 'app_bonjour')]
-public function bonjour(string $prenom): Response
-{
-    return new Response("<h1>Bonjour $prenom ! Bienvenue sur Symfony 7.4</h1>");
+    return $this->render('articles/index.html.twig', [
+        'articles' => $articles,
+    ]);
 }
-
-
-#[Route('/profil/{id}', name: 'app_profil', requirements: ['id' => '\d+'], defaults: ['id' => 1])]
-public function profil(int $id): Response
-{
-    return new Response("<h1>Profil de l'utilisateur n°$id</h1>");
-}
-    
-}
-
